@@ -1,0 +1,144 @@
+FINTRACK — DEVELOPMENT NOTES
+
+Project: Personal Finance Tracker
+Backend: Python + Django
+Frontend: React (belum dikerjakan)
+Database: SQLite (rencana awal)
+Status: Backend Development — Database Modeling
+
+1. Deskripsi Project
+
+FinTrack adalah aplikasi web untuk mengelola keuangan pribadi.
+
+Fitur utama:
+
+Mencatat pemasukan.
+Mencatat pengeluaran.
+Mengelola kategori transaksi.
+Melihat riwayat transaksi.
+Memantau saldo dan kondisi keuangan.
+2. Teknologi
+Teknologi	Status
+Python	Digunakan
+Django	Digunakan
+Django REST Framework	Belum
+SQLite	Database awal
+PostgreSQL	Pengembangan berikutnya
+React	Belum
+Bootstrap / Tailwind	Belum
+JWT Authentication	Belum
+Postman	Belum
+3. Struktur Project Saat Ini
+text
+fintrack/
+│
+└── backend/
+    ├── config/
+    ├── accounts/
+    ├── transactions/
+    ├── manage.py
+    └── venv/
+
+4. Database Design
+
+Terdapat tiga entitas utama:
+
+User
+
+Menggunakan User bawaan Django.
+
+Category
+
+Field:
+
+id (PK)
+name
+category_type
+created_at
+
+Category Type:
+
+income
+expense
+Transaction
+
+Field:
+
+id (PK)
+user_id (FK)
+category_id (FK)
+title
+amount
+description
+transaction_date
+created_at
+updated_at
+5. Relasi Database
+User memiliki banyak Transaction (One to Many).
+Category memiliki banyak Transaction (One to Many).
+Transaction hanya dimiliki satu User.
+Transaction hanya memiliki satu Category.
+
+Pengaturan ForeignKey:
+
+User menggunakan CASCADE.
+Category menggunakan PROTECT.
+6. Pekerjaan yang Sudah Dipelajari
+Membuat Django Project.
+Membuat Django Apps.
+Memahami fungsi Django Apps.
+Memahami konsep ERD.
+Memahami Primary Key dan Foreign Key.
+Memahami One to Many Relationship.
+Membuat Model Category.
+Membuat Model Transaction.
+Memahami Django ORM.
+Memahami DecimalField.
+Memahami TextChoices.
+Memahami Migration.
+Memahami Django Admin.
+7. Hal yang Masih Perlu Diperiksa
+Memastikan accounts dan transactions terdaftar di INSTALLED_APPS.
+Memastikan model Category dan Transaction sudah benar.
+Menjalankan makemigrations.
+Menjalankan migrate.
+Memeriksa tabel database.
+Registrasi model di Django Admin.
+Membuat superuser.
+Menguji tambah kategori melalui Django Admin.
+Menguji tambah transaksi melalui Django Admin.
+Memastikan relasi User dan Category berjalan.
+8. Kekurangan yang Perlu Dikembangkan
+Custom User Model jika diperlukan.
+Validasi nominal transaksi agar harus positif.
+Validasi kesesuaian kategori dan transaksi.
+Pembatasan akses data berdasarkan pemilik transaksi.
+Kategori personal untuk setiap pengguna (opsional).
+Testing model.
+Dokumentasi database.
+9. Roadmap Selanjutnya
+
+Urutan pengembangan:
+
+Finalisasi dan testing Models.
+Setup Django REST Framework.
+Membuat Serializers.
+Membuat API Views.
+Membuat API URLs.
+Implementasi CRUD Category.
+Implementasi CRUD Transaction.
+Implementasi Register dan Login.
+Implementasi JWT Authentication.
+Authorization dan pembatasan akses data.
+Search, Filter, dan Pagination.
+Testing API menggunakan Postman.
+Dokumentasi API.
+Integrasi React.
+Deployment.
+10. Titik Terakhir Belajar
+
+Berhenti di: Database Modeling menggunakan Django ORM.
+
+Materi berikutnya: Finalisasi Models dan mulai Django REST Framework.
+
+Catatan: Jangan langsung melanjutkan ke frontend. Selesaikan dan uji backend terlebih dahulu.
