@@ -17,6 +17,33 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from accounts.views import RegisterView
+from transactions.views import (
+    CategoryListView,
+    TransactionDetailView,
+    TransactionListCreateView,
+)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path(
+        'api/accounts/register/',
+        RegisterView.as_view(),
+        name='account-register',
+    ),
+    path(
+        'api/categories/',
+        CategoryListView.as_view(),
+        name='category-list',
+    ),
+    path(
+        'api/transactions/',
+        TransactionListCreateView.as_view(),
+        name='transaction-list-create',
+    ),
+    path(
+        'api/transactions/<int:pk>/',
+        TransactionDetailView.as_view(),
+        name='transaction-detail',
+    ),
 ]

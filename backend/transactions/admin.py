@@ -7,7 +7,7 @@ from .models import Category,Transaction
 class CategoryAdmin(admin.ModelAdmin):
     list_display =('id','name','category_type','created_at')
     list_filter =('category_type',)
-    search_fields=('name')
+    search_fields=('name',)
 
 
 @admin.register(Transaction)
@@ -18,10 +18,11 @@ class TransactionAdmin(admin.ModelAdmin):
      'title',
      'category',
      'amount',
+     'quantity',
      'transaction_date'
 
 
     )
 
-list_filter=('category','transcation_date')
-search_fields=('title')
+    list_filter=('category','transaction_date')
+    search_fields=('title',)

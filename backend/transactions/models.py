@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
 
 
@@ -31,7 +32,7 @@ class Transaction(models.Model):
         INCOME ='IN','Income'
         EXPENSE='EX','Expense'
 
-    users=models.ForeignKey(
+    user=models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name='transactions'
@@ -54,7 +55,10 @@ class Transaction(models.Model):
         decimal_places=2
     )
 
-    
+    quantity = models.PositiveIntegerField(
+        default=1,
+        validators=[MinValueValidator(1, message='Jumlah barang minimal 1.')],
+    )
 
     description =models.TextField(blank =True,null=True)
     transaction_date=models.DateField()
@@ -68,6 +72,12 @@ class Transaction(models.Model):
     class Meta:
         db_table ='transactions'
         ordering=['-transaction_date','-created_at']
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(quantity__gte=1),
+                name='transactions_quantity_positive',
+            ),
+        ]
 
     def __str__(self):
         return self.title
